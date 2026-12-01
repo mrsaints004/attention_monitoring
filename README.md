@@ -102,8 +102,8 @@ Open `http://localhost:3000`.
 
 1. Select **Start a Session (Instructor)** and enter the session details.
 2. Share the join code with students.
-3. Select **Connect broadcast** in the console.
-4. Enable the microphone or camera, or select **Share slides / screen**.
+3. Select **Connect broadcast** in the console and allow camera access. Your camera starts automatically.
+4. Enable the microphone or select **Share slides / screen**. Use **Stop video** to turn off the camera; if permission was denied, allow access and select **Enable camera** to retry.
 5. Review student states, class averages and alerts during the lecture.
 6. End the session and open its history to review trends or export CSV data.
 
@@ -117,7 +117,9 @@ Instructor access is saved in the browser that creates the session. Keep that br
 4. Select **Join lecture audio and video** in the lecture room.
 5. Pause monitoring or leave whenever needed. **Withdraw consent** deletes the stored alias and monitoring readings for that session; previously downloaded exports cannot be recalled.
 
-For a local walkthrough, use separate browser profiles for instructor and student.
+For a local walkthrough, use separate browser profiles for instructor and student. If browser autoplay is blocked, select **Play lecture video** or **Enable lecture playback**. **Disconnect media** releases the broadcast connection so you can reconnect without leaving the monitoring session.
+
+The RTC token endpoint returns the public LiveKit URL configured by backend `LIVEKIT_URL`, keeping the token and media server together. `NEXT_PUBLIC_LIVEKIT_URL` remains a fallback for older backends. Production media connections require HTTPS for the application and WSS for LiveKit.
 
 ## How monitoring works
 

@@ -6,6 +6,7 @@ from app.auth import instructor_token, require_instructor, is_instructor
 from app.models.student import Student
 from sqlalchemy import select, delete
 from fastapi import Header
+from app.config import settings
 from app.database import get_db
 from app.schemas.session import (
     CreateSessionRequest,
@@ -117,7 +118,7 @@ async def get_rtc_token(
         if not result.scalar_one_or_none():
             raise HTTPException(403, "Student access required")
     token = create_token(session_id, identity, is_instructor=instructor)
-    return {"token": token}
+    return {"token": token, "url": settings.LIVEKIT_URL}
 
 
 @router.post("/sessions/{session_id}/students/{student_id}/withdraw")

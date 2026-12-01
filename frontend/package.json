@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --test tests/*.test.cjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:media": "playwright test --config=playwright.media.config.ts"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.0.1",

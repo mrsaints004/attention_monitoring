@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Keep deployment tracing within the frontend, even when a parent folder has a lockfile.
+  outputFileTracingRoot: process.cwd(),
 };
 
 export default nextConfig;

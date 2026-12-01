@@ -1,4 +1,3 @@
-import asyncio
 import os
 
 # Set before importing the app: tests must never create/drop application tables.
@@ -9,13 +8,6 @@ from httpx import AsyncClient, ASGITransport
 
 from app.main import app
 from app.database import engine, Base
-
-
-@pytest.fixture(scope="session")
-def event_loop():
-    loop = asyncio.new_event_loop()
-    yield loop
-    loop.close()
 
 
 @pytest.fixture(autouse=True)
